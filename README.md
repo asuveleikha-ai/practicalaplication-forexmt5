@@ -1,6 +1,90 @@
-# practicalaplication-forexmt5
+Practical Application - Forex Factory Intelligent Market Observer
+AGENT STACK 48 - Specialized AI Agents | Team: Starville Labs
+Repo Owner: asuveleikha-ai (asuveleikha@gmail.com)
+Submitter: jugalachaliveret@gmail.com
+Same person, 2 accounts: one for repo, one for Lablab submission.
+Live Demo: https://asuveleikha-ai.github.io/practicalaplication-forexmt5/
 
-Kita Market Intelligent, bukan penebak harga. 1. Baca akurat: Forex Factory, bank sentral, MT5. 2. Saring hati-hati: fakta vs opini vs prediksi. 3. Sampaikan jelas: pair apa, efeknya, kapan. Akurat sebelum cepat, hati-hati sebelum ramai. Observasi dulu, baru beritakan.
+Inti Practical Application Ini
+Observe pakai kamera yang ada + infrared sensor detection tertuju pada grafik MT5, Forex Calendar, dan portal forex lainnya.
+
+Kalau perlu debugging ON atau koneksi WiFi, pakai yang ada saja, maksimal ESP32S3 lagi.
+
+Yang didahulukan: Laptop + HP + Infrared + Meta AI yang observasi dan memberikan kesimpulan atas pengamatan grafik dan news fundamental.
+
+Sistem 2 Laman yang Saling Jaga
+Laman 1: Misal Laptop lagi jadi observer
+Laman 2: HP jadi pembawa berita Intelligent Market
+
+Bila jarak jauh antara Laptop dan HP sebagai pembawa berita Intelligent Market, Infrared + Meta AI bisa aktivasi dan otomatis observasi di laman Laptop, atau sebaliknya observasi di HP dan Laptop sebagai alat pembawa berita Laman 2 Intelligent Market.
+
+Dan 1 diantaranya berfungsi sebagai Intelligent Market Laman 2 sekaligus menampilkan Act to Publish.
+
+Mode Act to Publish
+1 Layar: Hanya menayangkan 1 layar ke publish saja
+6 Layar: Campaign 6 layar pemirsa sekaligus
+12+ Layar: Broadcast diperluas untuk audiens besar
+Live One on One: Sesi privat / konsultasi / closing sponsor
+Satu sistem, banyak cara tayang.
+
+Paket Lengkap
+Observe: Kamera yang ada + webcam bekas jadi macro camera
+Otak: Agentic System Design v2 + AI Engineering 9 Concepts
+Presentasi: Homemade Air Mouse sebagai pin pointer jarak jauh
+Tayang: 6 layar + HUD transparan
+Loop Kerja: Experimental > Reflection > Report
+Experimental: Observe live MT5 + Forex Factory Calendar + portal forex
+Reflection: Meta AI + Infrared refleksi, bikin kesimpulan Bull vs Bear, level risiko, apa yang berubah dari observasi sebelumnya
+Report: Act to Publish ke mode yang dipilih (1 / 6 / 12+ / One on One)
+Terus muter lagi. Setiap putaran jadi lebih tajam karena ada refleksinya.
+
+Arsitektur
+AI Gateway: Kill Switch, Cost Ledger, Guardrails, PII Masking
+Orchestration: Supervisor -> Research Agent / Action Agent / Review Agent + Policy Engine
+Safety: Action Validator (schema + policy + idempotency) + Human Approval untuk High Risk
+Tools: Tools via MCP, short-lived tokens, undo per write
+Knowledge: RAG + GraphRAG + Redis + Postgres, setiap fakta ada source + expiry + trust
+Reliability: Trace setiap langkah, Audit Log, Evals, Canary 5%, Auto Rollback
+Prototype Method: Simulate First, Deploy Second
+Build di browser simulator (ESP32 + DHT22 + OLED)
+Test Agent loop: Observe -> Intelligent -> Act to Publish
+Deploy ke 1 sensor real + 3-6 layar
+Kalau hardware gagal, simulator tetap jalan, demo tidak mati
+Ethics
+Public market data only. No private personal data. No stealth observation.
+For education and broadcast only. Not financial advice.
+Human approval required for high-risk publish.
+Struktur File
+index.html - Halaman utama Practical Application MT5
+index_neural.html - INDEX NEURAL - Otak
+index_klasik.html - INDEX KLASIK - Hati
+app.py - Simulasi / backend ringan
+README.md - Dokumen ini
+Checklist 48 Jam - AGENT STACK 48
+Jam 0-8 Experimental:
+
+Setup 2 laman Laptop + HP, cek kamera + infrared + ESP32S3
+Test observe MT5 + Calendar di simulator
+Jam 8-16 Reflection:
+
+Test swap role: Laptop observe / HP broadcast, dan sebaliknya
+Test Reflection: Bull vs Bear + risk tier
+Jam 16-32 Report:
+
+Test 4 mode publish: 1 layar, 6 layar, 12+, One on One
+Test Air Mouse pointer + HUD transparan
+Jam 32-44 Stabilisasi:
+
+Test kill switch, eval gate, canary, rollback
+Rekam demo 60 detik, sekali take
+Jam 44-48 Submit:
+
+Ubah repo jadi Public, cek Pages live
+Submit di Lablab pakai akun jugalachaliveret, link repo asuveleikha-ai
+
+>>>>
+
+Market Intelligent, bukan penebak harga. 1. Baca akurat: Forex Factory, bank sentral, MT5. 2. Saring hati-hati: fakta vs opini vs prediksi. 3. Sampaikan jelas: pair apa, efeknya, kapan. Akurat sebelum cepat, hati-hati sebelum ramai. Observasi dulu, baru beritakan.
 
 > ⚠️ REPO PRIVATE - EDUKASI & OBSERVASI
 > Repo ini PRIVATE. Jangan share link repo sembarangan. Share hanya HASIL observasi yang sudah matang via WhatsApp / Email / Sosial Media. Ini bukan sinyal trading, bukan ajakan trading, bukan jaminan profit. Semua uang di simulasi adalah VIRTUAL.
