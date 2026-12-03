@@ -1,4 +1,4 @@
-Practical Application - Forex Factory Intelligent Market Observer
+### Practical Application - Forex Factory Intelligent Market Observer
 AGENT STACK 48 - Specialized AI Agents | Team: Starville Labs
 Repo Owner: asuveleikha-ai (asuveleikha@gmail.com)
 Submitter: jugalachaliveret@gmail.com
