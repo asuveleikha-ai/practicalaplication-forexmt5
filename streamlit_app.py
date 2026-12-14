@@ -8,7 +8,7 @@ st.set_page_config(page_title="NIP-X | Neural Index - Intelligent Market - Publi
 st.title("NIP-X : Neural Index - Intelligent Market - Publish X")
 wib = pytz.timezone("Asia/Jakarta")
 now = datetime.now(wib).strftime("%d %B %Y | %H:%M:%S WIB")
-st.caption(f"Zona Sesi Aktif | {now} | Status: Neural Index Automatic Active | aichaliveret by 【entity-meta.ai¦canonical_name=meta.ai】")
+st.caption(f"Zona Sesi Aktif | {now} | Status: Neural Index Automatic Active")
 
 if "publish_draft" not in st.session_state:
     st.session_state.publish_draft = ""
