@@ -1,50 +1,438 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laman 3 - Market Index | Act to Publish</title><style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f6f4ef;color:#1a1a1a;line-height:1.65}
-.topbar{background:#fff;border-bottom:1px solid #eee;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.topbar b{letter-spacing:.1em;font-size:12px;color:#7c3aed}
-.topbar a{color:#2563eb;text-decoration:none;font-size:13px;font-weight:700}
-.wrap{max-width:1120px;margin:0 auto;padding:26px 22px}
-.hero{text-align:center;padding:18px 0 6px}
-.badge{display:inline-block;background:#ede9fe;color:#5b21b6;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700}
-h1{font-size:38px;line-height:1.1;margin:14px 0 8px}
-h1 em{font-style:normal;color:#7c3aed}
-.hero p{max-width:760px;margin:0 auto;color:#4b5563}
-.card{background:#fff;border:1px solid #eee;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);margin:14px 0}
-.btn{display:inline-block;background:#111827;color:#fff;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
-.btn.green{background:#16a34a}.btn.gold{background:#d97706}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}h1{font-size:30px}}
-.mini{background:#fff;border:1px solid #eee;border-radius:16px;padding:16px}
-.mini b{display:block}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:10px;border-bottom:1px solid #eee;text-align:left}
-.up{color:#16a34a;font-weight:700}.down{color:#dc2626;font-weight:700}
-.chart{height:180px;background:linear-gradient(180deg,#eef2ff,#fff);border-radius:14px;position:relative;overflow:hidden;border:1px solid #e5e7eb}
-.line{position:absolute;left:0;right:0;top:55%;height:2px;background:#7c3aed}
-.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#f59e0b;border:2px solid #fff}
-.report{background:#0f172a;color:#e5e7eb;border-radius:18px;padding:20px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;white-space:pre-wrap}
-.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
-.nav a{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:999px;text-decoration:none;color:#111;font-size:13px;font-weight:700}
-.nav a.active{background:#111827;color:#fff}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px;margin:6px 0}
-footer{max-width:1120px;margin:20px auto;padding:16px 22px;color:#6b7280;font-size:13px;text-align:center;border-top:1px solid #e5e7eb}
-</style></head><body>
-<div class="topbar"><b>AICHALIVERET • PRACTICAL APPLICATION</b><a href="index.html">← Kembali ke Home</a></div>
-<div class="wrap"><div class="nav"><a href="index_neural.html">Laman 1 Neural</a><a href="index_classic.html">Laman 2 Classic</a><a href="market.html" class="active">Laman 3 Market Index</a></div>
-<div class="hero"><span class="badge">LAMAN 3 • ACT TO PUBLISH • MARKET INDEX</span><h1>Market Index <em>— Tayangkan</em></h1><p>1 diantaranya berfungsi ganda jadi Laman 2 + Act to Publish. Hasil observasi + refleksi ditayangkan di sini. Pilih mode, cek lagi, baru publish.</p></div>
-<div class="card"><h3>📣 Pilih Mode Publish</h3><div class="grid4"><div class="mini"><b>1 Layar</b><span>Hanya 1 layar ke publish saja</span></div><div class="mini"><b>6 Layar</b><span>Campaign 6 layar pemirsa sekaligus</span></div><div class="mini"><b>12+ Layar</b><span>Broadcast diperluas audiens besar</span></div><div class="mini"><b>Live One on One</b><span>Privat / konsultasi / closing sponsor</span></div></div>
-<label>Pilih Mode</label><select id="mode"><option>1 Layar — Publish Saja</option><option>6 Layar — Campaign</option><option>12+ Layar — Broadcast</option><option>Live One on One</option></select>
-<label>Judul Publish</label><input id="judul" value="OBSERVASI - GBPUSD H1 — Stochastic Oversold 19.77">
-<label>Isi Laporan</label><textarea rows="5" id="isi">Sumber: Forex Factory + MT5
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Index — Tayangkan | AICHALIVERET Practical Application</title>
+<style>
+  :root{--ungu:#6d28d9;--ungu-muda:#ede9fe;--hijau:#16a34a;--teks:#111827;--abu:#6b7280;--garis:#e5e7eb;--latar:#f8fafc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.55}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 48px}
+  .top{display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:13px;letter-spacing:.08em;font-weight:700;color:var(--ungu)}
+  .top a{color:var(--ungu);text-decoration:none;letter-spacing:0}
+  .badge{display:inline-block;margin:26px auto 10px;background:var(--ungu-muda);color:var(--ungu);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em}
+  .center{text-align:center}
+  h1{font-size:42px;line-height:1.12;margin:8px 0 10px}
+  .sub{max-width:780px;margin:0 auto;color:#374151}
+  .card{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+  h2{margin:0 0 14px;font-size:21px}
+  .stage{display:grid;grid-template-columns:1fr 210px;gap:16px;background:#0f172a;color:#fff;border-radius:18px;padding:18px;min-height:330px}
+  .stage-main{min-width:0}
+  .live{display:inline-block;background:#dc2626;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
+  .stage h3{font-size:27px;line-height:1.25;margin:12px 0 8px}
+  .stage-meta{color:#c4b5fd;font-size:13px;font-weight:700;margin-bottom:12px}
+  .stage-isi{white-space:pre-wrap;max-height:230px;overflow:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:14px}
+  .host-box{background:#1e293b;border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .host-face{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,#312e81,#0f172a);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .host-face video,.host-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .host-initial{font-size:54px;font-weight:800;color:#ddd6fe}
+  .bergerak{animation:melayang 2.6s ease-in-out infinite}
+  @keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .host-label{padding:10px 12px;font-size:13px}
+  .host-label b{display:block}
+  .host-label span{color:#cbd5e1;font-size:12px}
+  .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .mode{border:1px solid var(--garis);border-radius:14px;padding:15px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+  .mode b{display:block;margin-bottom:5px}
+  .mode span{color:var(--abu);font-size:13px}
+  .mode.aktif{border-color:var(--ungu);background:var(--ungu-muda);outline:2px solid rgba(109,40,217,.18)}
+  .grid{display:grid;gap:12px;margin-top:14px}
+  .grid.enam{grid-template-columns:repeat(3,1fr)}
+  .grid.duabelas{grid-template-columns:repeat(4,1fr)}
+  .grid.satu-satu{grid-template-columns:repeat(2,1fr)}
+  .slot{border:1px solid var(--garis);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer}
+  .slot-face{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#ede9fe,#f8fafc);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .slot-face video,.slot-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .slot-initial{font-size:34px;font-weight:800;color:var(--ungu)}
+  .slot-label{padding:9px 11px;font-size:13px}
+  .slot-label b{display:block}
+  .slot-label span{color:var(--abu);font-size:12px}
+  .form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
+  input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:11px;padding:11px 12px;font:inherit;background:#fff;color:var(--teks)}
+  textarea{min-height:230px;resize:vertical;line-height:1.55}
+  .btn{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:#eef2ff;color:#3730a3;margin:6px 6px 6px 0}
+  .btn.utama{background:var(--hijau);color:#fff}
+  .btn.ungu{background:var(--ungu);color:#fff}
+  .btn.abu{background:#f3f4f6;color:#374151}
+  .note{color:var(--abu);font-size:13px}
+  .status{border-radius:14px;padding:13px 15px;margin-top:12px;display:none;white-space:pre-wrap;font-size:14px}
+  .status.ok{display:block;background:#dcfce7;color:#14532d}
+  .status.cek{display:block;background:#fef3c7;color:#78350f}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600}
+  .check input{width:auto;margin-top:4px}
+  @media(max-width:820px){
+    h1{font-size:32px}.stage{grid-template-columns:1fr}.host-box{max-width:230px}
+    .modes,.form-grid{grid-template-columns:1fr 1fr}.grid.enam,.grid.duabelas{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.modes,.form-grid,.grid.satu-satu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>AICHALIVERET • PRACTICAL APPLICATION</div>
+    <a href="data:text/html;base64,PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImlkIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPgo8dGl0bGU+UHJhY3RpY2FsIEFwcGxpY2F0aW9uIEdhbWUgLSBGb3JleCBNVDUgfCBNYXJrZXQgSW50ZWxsaWdlbnQ8L3RpdGxlPgo8c3R5bGU+Ym9keXtmb250LWZhbWlseTpJbnRlcixzeXN0ZW0tdWksQXJpYWw7YmFja2dyb3VuZDojMGIxMDIwO2NvbG9yOiNmZmY7bWFyZ2luOjA7cGFkZGluZzoyOHB4O2xpbmUtaGVpZ2h0OjEuNn0KaDF7Y29sb3I6I2ZhY2MxNTtmb250LXNpemU6MzBweH0uY2FyZHtiYWNrZ3JvdW5kOiMxNDFiMzM7Ym9yZGVyOjFweCBzb2xpZCAjMmEzNTYwO2JvcmRlci1yYWRpdXM6MTZweDtwYWRkaW5nOjIycHg7bWFyZ2luOjE2cHggMH0KYXtjb2xvcjojN2RkM2ZjO3RleHQtZGVjb3JhdGlvbjpub25lfS5idG57ZGlzcGxheTppbmxpbmUtYmxvY2s7YmFja2dyb3VuZDojMjJjNTVlO2NvbG9yOiMwMDA7cGFkZGluZzoxMHB4IDE4cHg7Ym9yZGVyLXJhZGl1czo5OTlweDtmb250LXdlaWdodDo3MDA7bWFyZ2luLXRvcDo4cHh9Ci5tdXRlZHtjb2xvcjojYTViNGZjfS5zbWFsbHtmb250LXNpemU6MTNweDtjb2xvcjojOTRhM2I4fTwvc3R5bGU+PC9oZWFkPjxib2R5Pgo8aDE+8J+boe+4jyBQUkFDVElDQUwgQVBQTElDQVRJT04gR0FNRSAtIEZPUkVYIE1UNTwvaDE+CjxwPjxiPk1hcmtldCBJbnRlbGxpZ2VudCDigJQgT2JzZXJ2YXNpLCBBbmFsaXNpcywgZGFuIEluZm9ybWFzaSBQYXNhciB5YW5nIEFrdXJhdCBkYW4gQmVydGFuZ2d1bmcgSmF3YWIuPC9iPjwvcD4KPHA+S2FtaSBtZWxha3VrYW4gb2JzZXJ2YXNpIHRlcmhhZGFwIHBlcmRhZ2FuZ2FuIGRlcml2YXRpZiBidXJzYSBiZXJqYW5na2EsIGtodXN1c255YSBmb3JlaWduIGV4Y2hhbmdlLCBtZWxhbHVpIHBlbmRla2F0YW4gZnVuZGFtZW50YWwsIHRla25pa2FsLCBkaW5hbWlrYSBrZWJpamFrYW4gZGFuIHBvbGl0aWsgaW50ZXJuYXNpb25hbCwgc2VydGEga2FsZW5kZXIgcGVyYXlhYW4ga2VhZ2FtYWFuIHlhbmcgbWVtZW5nYXJ1aGkgcGVyaWxha3UgcGFzYXIuIEthbWkgbWVueWFtcGFpa2FuIGhhc2lsIG9ic2VydmFzaSBzZWNhcmEgYWt1cmF0LCB0ZXJ1a3VyLCBkYW4gYmVyZXRpa2EuIEthbWkgdGlkYWsgbWVtYmVyaWthbiBzaW55YWwgcGFzdGksIHRpZGFrIG1lbmphbmppa2FuIHByb2ZpdCwgZGFuIHRpZGFrIG1lbmdhamFrIHVudHVrIG1lbGFrdWthbiB0cmFuc2Frc2kuPC9wPgo8cCBjbGFzcz0ibXV0ZWQiPuKaoO+4jyBNYXRlcmkgaW5pIGJlcnNpZmF0IGVkdWthc2kgZGFuIG9ic2VydmFzaS4gRGFuYSB5YW5nIGRpZ3VuYWthbiBkYWxhbSBzaW11bGFzaSBhZGFsYWggZGFuYSB2aXJ0dWFsLiBLZXB1dHVzYW4gaW52ZXN0YXNpIGRhbiB0cmFkaW5nIHNlcGVudWhueWEgbWVydXBha2FuIHRhbmdndW5nIGphd2FiIG1hc2luZy1tYXNpbmcgaW5kaXZpZHUuPC9wPgoKPGRpdiBjbGFzcz0iY2FyZCI+PGgyPjEuIEluZGV4IE5ldXJhbCDigJQgUnVhbmcgQW5hbGlzaXM8L2gyPgo8cD5SdWFuZyBrZXJqYSBpbnRlcm5hbCB1bnR1ayBtZXJha2l0LCBtZW5ndWppLCBkYW4gbWVtdmFsaWRhc2kgaW5zdHJ1bWVuIGFuYWxpc2lzOiBpbmRpa2F0b3IgdGVrbmlrYWwsIGdyYWZpayBoYXJnYSwga2FsZW5kZXIgZnVuZGFtZW50YWwgZGFyaSBGb3JleCBGYWN0b3J5LCBzZXJ0YSBkaW5hbWlrYSBrZWJpamFrYW4gZGFuIHBvbGl0aWsgaW50ZXJuYXNpb25hbC48L3A+PGEgY2xhc3M9ImJ0biIgaHJlZj0iaW5kZXhfbmV1cmFsLmh0bWwiPkJ1a2EgSW5kZXggTmV1cmFsIOKGkjwvYT48L2Rpdj4KCjxkaXYgY2xhc3M9ImNhcmQiPjxoMj4yLiBJbmRleCBDbGFzc2ljIOKAlCBQb2RjYXN0IEludGVsbGlnZW50IE1hcmtldDwvaDI+CjxwPlByb2dyYW0gc2lhcmFuIGVkdWthc2kgTWFya2V0IEludGVsbGlnZW50LiBLYW1pIG1lbWJhd2FrYW4gaGFzaWwgb2JzZXJ2YXNpIGRhbGFtIGZvcm1hdCBzaWFyYW4geWFuZyB0ZXJzdHJ1a3R1ciwgYmVyZXRpa2EsIGRhbiBtdWRhaCBkaXBhaGFtaSBvbGVoIHBlbGFrdSBwZXJkYWdhbmdhbiwgcHJvZmVzaW9uYWwsIHNlcnRhIG1hc3lhcmFrYXQgbHVhcy48L3A+PGEgY2xhc3M9ImJ0biIgaHJlZj0iaW5kZXhfY2xhc3NpYy5odG1sIj5CdWthIFBvZGNhc3QgSW50ZWxsaWdlbnQgTWFya2V0IOKGkjwvYT48L2Rpdj4KCjxkaXYgY2xhc3M9ImNhcmQiPjxoMj4zLiBNYXJrZXQgSW50ZWxsaWdlbmNlIOKAlCBQYW5nc2EgUGFzYXIgJiBLZXB1dHVzYW48L2gyPgo8cD5SaW5na2FzYW4gYmVyaXRhIGZ1bmRhbWVudGFsIGRhbiB0ZWtuaWthbCwgYW5hbGlzaXMgcGFuZ3NhIHBhc2FyIG1lbGFsdWkga2FuYWwgbWVkaWEgc29zaWFsLCBzZXJ0YSBzaW50ZXNpcyBrYWxlbmRlciBwZXJheWFhbiBrZWFnYW1hYW4g4oCUIHNlYmFnYWkgZGFzYXIgcGVuZ2FtYmlsYW4ga2VwdXR1c2FuIHlhbmcgdGVydWt1ciBkYW4gYmVydGFuZ2d1bmcgamF3YWIuPC9wPjxhIGNsYXNzPSJidG4iIGhyZWY9InN1cmZpbmcuaHRtbCI+QnVrYSBQYW5nc2EgUGFzYXIgJiBLZXB1dHVzYW4g4oaSPC9hPjwvZGl2PgoKPGRpdiBjbGFzcz0iY2FyZCI+PGgyPlByaW5zaXAgRXRpa2EgS2FtaTwvaDI+PHA+MS4gPGI+QWt1cmF0IHNlYmVsdW0gY2VwYXQuPC9iPiAyLiA8Yj5WZXJpZmlrYXNpIHNlYmVsdW0gcHVibGlrYXNpLjwvYj4gMy4gPGI+VHJhbnNwYXJhbiBtZW5nZW5haSBzdW1iZXIsIGJhdGFzIGFuYWxpc2lzLCBkYW4gdGluZ2thdCBrZXlha2luYW4uPC9iPiA0LiA8Yj5NZW5naG9ybWF0aSBhdWRpZW5zIGRlbmdhbiB0aWRhayBtZW5jaXB0YWthbiBrZXBhbmlrYW4gbWF1cHVuIGV1Zm9yaWEuPC9iPjwvcD4KPHAgY2xhc3M9InNtYWxsIj5TdW1iZXI6IEZvcmV4IEZhY3RvcnkgQ2FsZW5kYXIg4oCUIGZvcmV4ZmFjdG9yeS5jb20vY2FsZW5kYXIgfCBQbGF0Zm9ybSByZWZlcmVuc2k6IE1ldGFUcmFkZXIgNSBXZWIg4oCUIG1ldGF0cmFkZXI1LmNvbTwvcD48L2Rpdj4KPC9ib2R5PjwvaHRtbD4K">← Kembali ke Home</a>
+  </div>
+
+  <div class="center">
+    <span class="badge">LAMAN 3 • ACT TO PUBLISH • MARKET INDEX</span>
+    <h1>Market Index — Tayangkan</h1>
+    <p class="sub">Laman 2 berfungsi ganda jadi Laman 2 + Act to Publish. Hasil observasi dan refleksi Index Classic ditayangkan di sini. Pilih mode, cek lagi, baru publish.</p>
+  </div>
+
+  <section class="card">
+    <h2>📺 Layar Televisi Publish</h2>
+    <div class="stage">
+      <div class="stage-main">
+        <span class="live">LIVE OBSERVASI</span>
+        <h3 id="previewJudul">OBSERVASI - GBPUSD H1 — Stochastic Oversold 19.77</h3>
+        <div class="stage-meta" id="previewMeta">Zona Eropa • GBPUSD • 2026-12-17 • 1 Layar</div>
+        <div class="stage-isi" id="previewIsi"></div>
+      </div>
+      <div class="host-box">
+        <div class="host-face" id="hostFace">
+          <div class="host-initial" id="hostInitial">JC</div>
+          <img id="hostMascot" alt="Maskot host">
+          <video id="hostVideo" autoplay muted playsinline></video>
+        </div>
+        <div class="host-label">
+          <b>Host Intelligent Market</b>
+          <span>Layar tatap muka kecil close-up, teks laporan tetap utama.</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <button class="btn ungu" type="button" id="btnKamera">Aktifkan Kamera Host</button>
+      <button class="btn abu" type="button" id="btnMatikanKamera">Matikan Kamera</button>
+      <span class="note">Kamera hanya tampil setelah izin browser. Tanpa kamera, maskot atau inisial host yang tampil.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📣 Pilih Mode Publish</h2>
+    <div class="modes" id="modeCards">
+      <button class="mode aktif" type="button" data-mode="1"><b>1 Layar</b><span>Hanya 1 layar ke publish saja</span></button>
+      <button class="mode" type="button" data-mode="6"><b>6 Layar</b><span>Campaign 6 layar pemirsa sekaligus</span></button>
+      <button class="mode" type="button" data-mode="12"><b>12+ Layar</b><span>Broadcast diperluas audiens besar</span></button>
+      <button class="mode" type="button" data-mode="one"><b>Live One on One</b><span>Privat / konsultasi / closing sponsor</span></button>
+    </div>
+
+    <div id="gridWrap" style="display:none">
+      <div class="grid enam" id="slotGrid"></div>
+      <p class="note">Klik kotak pemirsa untuk memasang gambar maskot custom masing masing dari perangkat ini. Host yang memilih siapa naik layar dari komentar, bukan semua komentar otomatis masuk. Untuk tatap muka jarak jauh sungguhan, pemirsa diundang lewat ruang pertemuan terpisah, itu upgrade berikutnya agar upload hari ini tetap sederhana dan berhasil dipakai.</p>
+    </div>
+
+    <label for="modeSelect">Pilih Mode</label>
+    <select id="modeSelect">
+      <option value="1" selected>1 Layar — Publish Saja</option>
+      <option value="6">6 Layar — Tatap Muka Panel</option>
+      <option value="12">12+ Layar — Broadcast Audiens Besar</option>
+      <option value="one">Live One on One — Privat</option>
+    </select>
+
+    <div class="form-grid">
+      <div><label for="tanggal">Tanggal Tayang</label><input id="tanggal" type="date" value="2026-12-17"></div>
+      <div><label for="zona">Zona Bursa</label>
+        <select id="zona"><option>Asia</option><option selected>Eropa</option><option>USA</option></select>
+      </div>
+      <div><label for="pair">Pair / Instrumen</label><input id="pair" value="GBPUSD"></div>
+      <div><label for="nomor">Nomor Tayang Zona Ini</label><input id="nomor" value="01"></div>
+    </div>
+
+    <label for="judul">Judul Publish</label>
+    <input id="judul" value="OBSERVASI - GBPUSD H1 — Stochastic Oversold 19.77">
+
+    <label for="isi">Isi Laporan dari Index Classic</label>
+    <textarea id="isi">Sumber: Forex Factory + MT5
 Sinyal: Stochastic oversold 19.77
 Prediksi: Potensi rebound ke 1.32650, jika jebol 1.31900 batal.
 Keyakinan: 68% - Observasi, bukan ajakan trading.</textarea>
-<button class="btn green" onclick="document.getElementById('hasil').style.display='block';document.getElementById('hasil').innerHTML='<b>Siap Publish — Mode: </b>'+document.getElementById('mode').value+'<br><b>'+document.getElementById('judul').value+'</b><br><pre style=white-space:pre-wrap>'+document.getElementById('isi').value+'</pre><p>✅ Cek etika: Akurat, Terverifikasi, Transparan, Tidak bikin panik.</p>'">✅ Cek & Siap Publish</button>
-<div id="hasil" class="card" style="display:none"></div>
-<p style="font-size:13px;color:#6b7280">Ini simulasi publish di browser. Publish asli tetap lewat WhatsApp / Email / Sosial Media setelah human approval untuk high-risk.</p></div>
-<div class="card"><h3>🎲 Surfing Game — Badan</h3><p>Ombak = Chart harga. Papan = Modal virtual $100,000. Ombak besar = High Impact / Hari Raya. Tugas: baca ombak Fundamental, Teknikal, Politik, Festival dengan benar.</p><p><b>Contoh:</b> Ombak Diwali datang — emas naik. Kamu pilih papan Emas / USDINR. Kalau baca kalender benar, kamu selamat. Kalau asal tebak, kamu jatuh.</p></div>
-<div class="card"><h3>⚠ Aturan Share — Private Repo</h3><p>Repo ini PRIVATE. Jangan share link repo ke publik. Share HANYA hasil observasi yang sudah matang via WhatsApp / Email / Sosial Media.</p><p><b>Teks share yang aman:</b> “Hasil observasi Market Intelligent hari ini. Bukan sinyal pasti, tapi hasil baca data Forex Factory + MT5. Observasi dulu, baru putuskan.”</p></div>
-</div><footer><b>aichaliveret company</b> — aichaliveret by meta.ai • Laman 3 Market Index • Bukan nasihat keuangan.</footer></body></html>
+
+    <button class="btn" type="button" id="btnTemplate">Susun 1 Prinsip + 8 Moment Index Classic</button>
+    <span class="note">Teks 8 moment ini yang nanti juga disalin ke Google Sheet.</span>
+
+    <div class="form-grid">
+      <div>
+        <label for="mascotMode">Pilihan Maskot Host</label>
+        <select id="mascotMode">
+          <option value="inisial">Tanpa Maskot, Inisial Saja</option>
+          <option value="diam">Maskot Diam</option>
+          <option value="bergerak">Maskot Bergerak</option>
+          <option value="custom">Maskot Custom Sendiri</option>
+        </select>
+      </div>
+      <div>
+        <label for="mascotFile">Upload Gambar Maskot Custom</label>
+        <input id="mascotFile" type="file" accept="image/*">
+      </div>
+    </div>
+
+    <label class="check"><input id="approval" type="checkbox"> Saya sudah membaca ulang laporan ini dan menyetujui publish. Human approval Intelligent Market.</label>
+
+    <div style="margin-top:14px">
+      <button class="btn utama" type="button" id="btnCek">✅ Cek &amp; Siap Publish</button>
+      <button class="btn" type="button" id="btnSalin">Salin Teks Publish</button>
+      <button class="btn" type="button" id="btnSheet">Salin 9 Baris Google Sheet</button>
+      <button class="btn" type="button" id="btnWA">Kirim WhatsApp</button>
+      <button class="btn" type="button" id="btnEmail">Kirim Email</button>
+    </div>
+    <p class="note">Ini simulasi publish di browser. Publish asli tetap lewat WhatsApp / Email / Sosial Media setelah human approval untuk high-risk.</p>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>🏄 Surfing Virtual Account — Badan</h2>
+    <p>Ombak = Chart harga. Papan = Modal virtual $100,000. Ombak besar = High Impact / Hari Raya. Tugas: baca ombak Fundamental, Teknikal, Politik, Festival dengan benar.</p>
+    <p><b>Contoh:</b> Ombak Diwali datang — emas naik. Kamu pilih papan Emas / USDINR. Kalau baca kalender benar, kamu selamat. Kalau asal tebak, kamu jatuh.</p>
+    <p class="note">Surfing Virtual Account adalah latihan membaca ombak dengan akun virtual, bukan ajakan trading dan bukan janji hasil.</p>
+  </section>
+
+  <section class="card">
+    <h2>⚠ Aturan Share — Laman Publish</h2>
+    <p>Jangan share link repo private ke publik. Share <b>HANYA</b> hasil observasi yang sudah matang via WhatsApp / Email / Sosial Media. Laman publish ini bisa dibuka siapa saja yang memiliki linknya, jadi jangan tampilkan API key, data pribadi, atau catatan mentah di sini.</p>
+    <p><b>Teks share yang aman:</b> “Hasil observasi Market Intelligent hari ini. Bukan sinyal pasti, tapi hasil baca data Forex Factory + MT5. Observasi dulu, baru putuskan.”</p>
+  </section>
+</div>
+
+<input id="slotFile" type="file" accept="image/*" style="display:none">
+
+<script>
+const $ = id => document.getElementById(id);
+let stream = null;
+let slotAktif = null;
+
+const namaMode = {
+  "1":"1 Layar",
+  "6":"6 Layar",
+  "12":"12+ Layar",
+  "one":"Live One on One"
+};
+
+function syncPreview(){
+  $("previewJudul").textContent = $("judul").value || "Judul Publish";
+  $("previewIsi").textContent = $("isi").value || "";
+  $("previewMeta").textContent =
+    "Zona " + $("zona").value + " • " + ($("pair").value || "Pair") +
+    " • " + ($("tanggal").value || "") + " • " + namaMode[$("modeSelect").value];
+}
+
+function buatSlot(label, kecil, host){
+  const slot = document.createElement("div");
+  slot.className = "slot";
+  slot.innerHTML =
+    '<div class="slot-face">' +
+      '<div class="slot-initial">' + (host ? "JC" : "◎") + '</div>' +
+      '<img alt="Maskot custom">' +
+      (host ? '<video autoplay muted playsinline></video>' : '') +
+    '</div>' +
+    '<div class="slot-label"><b>' + label + '</b><span>' + kecil + '</span></div>';
+  slot.addEventListener("click", () => {
+    slotAktif = slot;
+    $("slotFile").click();
+  });
+  return slot;
+}
+
+function renderMode(){
+  const mode = $("modeSelect").value;
+  document.querySelectorAll(".mode").forEach(btn => {
+    btn.classList.toggle("aktif", btn.dataset.mode === mode);
+  });
+
+  const grid = $("slotGrid");
+  grid.innerHTML = "";
+
+  if(mode === "1"){
+    $("gridWrap").style.display = "none";
+  } else {
+    $("gridWrap").style.display = "block";
+    const jumlah = mode === "6" ? 6 : mode === "12" ? 12 : 2;
+    grid.className = "grid " + (mode === "6" ? "enam" : mode === "12" ? "duabelas" : "satu-satu");
+    grid.appendChild(buatSlot("Host Intelligent Market", "Kamera atau maskot host", true));
+    for(let i = 2; i <= jumlah; i++){
+      const label = mode === "one" ? "Tamu Privat" : "Pemirsa " + (i - 1);
+      grid.appendChild(buatSlot(label, "Klik untuk maskot custom", false));
+    }
+    if(stream){
+      const v = grid.querySelector("video");
+      if(v) v.srcObject = stream;
+    }
+  }
+  syncPreview();
+}
+
+document.querySelectorAll(".mode").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $("modeSelect").value = btn.dataset.mode;
+    renderMode();
+  });
+});
+$("modeSelect").addEventListener("change", renderMode);
+["judul","isi","zona","pair","tanggal"].forEach(id => {
+  $(id).addEventListener("input", syncPreview);
+  $(id).addEventListener("change", syncPreview);
+});
+
+$("slotFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file || !slotAktif) return;
+  const img = slotAktif.querySelector("img");
+  img.src = URL.createObjectURL(file);
+  img.style.display = "block";
+  slotAktif.querySelector(".slot-initial").style.display = "none";
+  e.target.value = "";
+});
+
+$("mascotFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  $("hostMascot").src = URL.createObjectURL(file);
+  $("hostMascot").style.display = "block";
+  $("hostInitial").style.display = "none";
+  if($("mascotMode").value === "inisial") $("mascotMode").value = "custom";
+  aturMaskot();
+});
+
+function aturMaskot(){
+  const mode = $("mascotMode").value;
+  $("hostMascot").classList.toggle("bergerak", mode === "bergerak");
+  if(mode === "inisial" && !stream){
+    $("hostMascot").style.display = "none";
+    $("hostInitial").style.display = "block";
+  }
+}
+$("mascotMode").addEventListener("change", aturMaskot);
+
+$("btnKamera").addEventListener("click", async () => {
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user", width:{ideal:720}, height:{ideal:960}},
+      audio:false
+    });
+    $("hostVideo").srcObject = stream;
+    $("hostVideo").style.display = "block";
+    $("hostMascot").style.display = "none";
+    $("hostInitial").style.display = "none";
+    renderMode();
+    tampilStatus(true, "Kamera host aktif di layar kecil close-up. Mode publish bisa diganti 1, 6, 12+, atau One on One.");
+  }catch(err){
+    tampilStatus(false, "Kamera belum bisa aktif. Izinkan kamera di browser, atau pakai maskot custom host saja.");
+  }
+});
+
+$("btnMatikanKamera").addEventListener("click", () => {
+  if(stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  $("hostVideo").srcObject = null;
+  $("hostVideo").style.display = "none";
+  $("hostInitial").style.display = $("hostMascot").src ? "none" : "block";
+  if($("hostMascot").src) $("hostMascot").style.display = "block";
+  renderMode();
+});
+
+$("btnTemplate").addEventListener("click", () => {
+  const pair = $("pair").value || "GBPUSD";
+  $("isi").value = [
+    "1 Prinsip dan Skrip Pembuka Utama: Akurat sebelum cepat, hati hati sebelum ramai. Observasi " + pair + " zona " + $("zona").value + " dibaca dari fundamental, teknikal, parabola, dan linear.",
+    "2 Moment Resesi dan Kritis: Tulis news kritis hari ini, folder impact, actual, forecast, dan previous dari kalender.",
+    "3 Moment Gapai Target dan Waspada: Tulis potensi observasi, batas waspada, dan disiplin berhenti bila invalidasi jebol.",
+    "4 Moment Zona Market Asia Eropa dan USA: Tulis tema zona ini dan news zona berikutnya yang harus ditunggu.",
+    "5 Moment Issue Sentimental Pengamat Politik: Pisahkan fakta, opini, dan prediksi. Jangan campur ketiganya.",
+    "6 Moment Parabola Lembah dan Puncak: Tulis posisi parabola H1, lembah, puncak, atau datar, beserta levelnya.",
+    "7 Moment Linear Kecepatan Gerak: Tulis arah linear, kecepatan gerak pip atau point, dan apakah geraknya mengecil atau membesar.",
+    "8 Moment Festival dan Kalender Sentimental: Tulis hari raya, libur bursa, likuiditas, dan risiko spread melebar.",
+    "9 Moment Kesimpulan dan Invalidasi: Tulis kesimpulan terukur dan batas batal. Contoh " + pair + " potensi rebound ke 1.32650, jika jebol 1.31900 batal.",
+    "Sumber: Forex Factory + MT5",
+    "Catatan: Observasi, bukan ajakan trading."
+  ].join("\n");
+  syncPreview();
+});
+
+function tampilStatus(ok, teks){
+  const box = $("status");
+  box.className = "status " + (ok ? "ok" : "cek");
+  box.textContent = teks;
+}
+
+function cekPublish(){
+  const isi = $("isi").value.toLowerCase();
+  const hasil = [
+    [$("judul").value.trim().length > 0, "Judul Publish terisi"],
+    [$("pair").value.trim().length > 0, "Pair atau instrumen terisi"],
+    [isi.includes("sumber"), "Sumber data ditulis"],
+    [isi.includes("batal") || isi.includes("invalidasi"), "Batas invalidasi atau batal ditulis"],
+    [isi.includes("bukan ajakan"), "Catatan bukan ajakan trading ditulis"],
+    [$("approval").checked, "Human approval Intelligent Market dicentang"]
+  ];
+  const lolos = hasil.every(x => x[0]);
+  tampilStatus(lolos,
+    (lolos ? "✅ Cek & Siap Publish. Laporan boleh dibagikan.\n" : "⚠ Belum siap publish. Lengkapi yang tanda silang.\n") +
+    hasil.map(x => (x[0] ? "✓ " : "✕ ") + x[1]).join("\n")
+  );
+  return lolos;
+}
+$("btnCek").addEventListener("click", cekPublish);
+
+function teksPublish(){
+  return $("judul").value + "\n\n" + $("isi").value +
+    "\n\nZona " + $("zona").value + " • " + $("pair").value +
+    " • " + $("tanggal").value + " • " + namaMode[$("modeSelect").value];
+}
+
+async function salin(teks, pesan){
+  try{
+    await navigator.clipboard.writeText(teks);
+  }catch(err){
+    const ta = document.createElement("textarea");
+    ta.value = teks;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  tampilStatus(true, pesan);
+}
+
+$("btnSalin").addEventListener("click", () => {
+  salin(teksPublish(), "Teks publish tersalin. Tempel ke WhatsApp, Email, atau Sosial Media.");
+});
+
+$("btnSheet").addEventListener("click", () => {
+  const barisSegmen = $("isi").value.split("\n").filter(x => /^\d+\s/.test(x.trim()));
+  if(barisSegmen.length === 0){
+    tampilStatus(false, "Belum ada baris segmen bernomor. Klik tombol Susun 1 Prinsip + 8 Moment dulu, lalu isi teksnya.");
+    return;
+  }
+  const id = ($("tanggal").value || "").replaceAll("-", "") + "-" +
+    $("zona").value.toUpperCase() + "-" + ($("nomor").value || "01");
+  const tsv = barisSegmen.map(baris => {
+    const titik = baris.indexOf(":");
+    const segmen = titik >= 0 ? baris.slice(0, titik).trim() : baris.trim();
+    const isiSegmen = titik >= 0 ? baris.slice(titik + 1).trim() : "";
+    return [
+      $("tanggal").value, $("zona").value, id, $("pair").value,
+      segmen, isiSegmen, "", "", "", "", "",
+      "Menunggu zona berikutnya", "Index Classic Laman 3"
+    ].join("\t");
+  }).join("\n");
+  salin(tsv, barisSegmen.length + " baris Google Sheet tersalin. Tempel di sheet Ledger pada baris kosong berikutnya, kolom A.");
+});
+
+$("btnWA").addEventListener("click", () => {
+  if(!cekPublish()) return;
+  window.open("https://wa.me/?text=" + encodeURIComponent(teksPublish()), "_blank");
+});
+
+$("btnEmail").addEventListener("click", () => {
+  if(!cekPublish()) return;
+  location.href = "mailto:?subject=" + encodeURIComponent($("judul").value) +
+    "&body=" + encodeURIComponent(teksPublish());
+});
+
+renderMode();
+syncPreview();
+</script>
+</body>
+</html>
