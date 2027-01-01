@@ -242,17 +242,33 @@ def tampilkan_kamera_live():
 
 # Harga yang sudah dikunci founder. VIRA mengikuti model member Sweater Batik.
 MODEL_MASKOT = [
-    ("🟣", "VIRA", "Intelligent Market, varian Pink / Emas / Biru / Batik", None),
-    ("🟢", "SARI", "Admin & Akuntan, model pembukuan", 45000),
-    ("🔵", "ARKA", "Teknologi Premium & Factory", 45000),
-    ("🕊️", "Dovish", "Signature terbang, Zona Asia", 35000),
-    ("🦅", "Hawkish", "Signature terbang, Zona Asia", 35000),
-    ("🐂", "Bullish", "Signature menanduk, Zona Amerika", 35000),
-    ("🐻", "Bearish", "Signature mencakar, Zona Amerika", 35000),
-    ("🪙", "Gold Coin", "Emblem & dashboard koin emas", None),
+    ("🟣", "VIRA", "Intelligent Market, varian Pink / Emas / Biru / Batik", 20000),
+    ("🟢", "SARI", "Admin & Akuntan, model pembukuan", 48000),
+    ("🔵", "ARKA", "Teknologi Premium & Factory", 48000),
+    ("🕊️", "Dovish", "Signature terbang, Zona Asia", 36000),
+    ("🦅", "Hawkish", "Signature terbang, Zona Asia", 36000),
+    ("🐂", "Bullish", "Signature menanduk, Zona Amerika", 36000),
+    ("🐻", "Bearish", "Signature mencakar, Zona Amerika", 36000),
+    ("🪙", "Gold Coin", "Emblem sheriff & microphone emas, dashboard koin emas", 2000),
 ]
+# Layanan berlangganan, bukan maskot sekali beli.
+LAYANAN_LANGGANAN = [
+    ("🟣", "VIRA Admin Report", "Laporan Intelligent Market pagi & sore/malam, 2x tayang per hari", 60000, "per bulan"),
+] 
 
-
+def tampilkan_layanan_langganan():
+    """Layanan berlangganan VIRA Admin, beda dari maskot sekali beli."""
+    st.divider()
+    st.subheader("🟣 Layanan Berlangganan VIRA Admin")
+    st.caption("VIRA Admin/Akuntansi virtual yang tervisualisasi nyata. "
+               "Melaporkan ringkasan Intelligent Market Report News "
+               "pagi hari dan sore/malam setelah aktivitas kerja selesai. "
+               "Hanya tayang 2 kali per hari. Beda dengan maskot VIRA biasa.")
+    for ikon, nama, keterangan, harga, periode in LAYANAN_LANGGANAN:
+        st.markdown(f"**{ikon} {nama}**")
+        st.write(keterangan)
+        st.markdown(f"**Rp{harga:,} {periode}**".replace(",", ".")) 
+        
 def tampilkan_penjualan_maskot():
     """Kotak penjualan model member maskot, dari audience untuk audience."""
     st.divider()
@@ -382,3 +398,4 @@ kanan.subheader("Panel Kanan - Kurasi & Rilis")
 tampilkan_index_classic()
 tampilkan_interaksi_audience_live()
 tampilkan_penjualan_maskot()
+tampilkan_layanan_langganan()
