@@ -12,7 +12,6 @@ Dipakai dari app.py:
 """
 
 from datetime import datetime
-from urllib.parse import quote
 
 import streamlit as st
 
@@ -87,18 +86,6 @@ def buat_teks_draft():
     return "\n".join(baris)
 
 
-def buat_link_index_publish():
-    """Jembatan Index Classic (Streamlit) -> Index Market (GitHub Pages).
-
-    Membawa judul dan Ringkasan Sesi lewat alamat link.
-    Host tetap yang mengklik dan membagikan, tidak tayang otomatis.
-    """
-    judul = st.session_state.get("judul_publish", "Observasi Intelligent Market VIRA MID")
-    laporan = st.session_state.get("ringkasan_sesi", "")
-    dasar = "https://asuveleikha-ai.github.io/practicalaplication-forexmt5/market.html"
-    return f"{dasar}?judul={quote(judul)}&laporan={quote(laporan)}"
-
-
 # ---------------------------------------------------------------
 # TAMPILAN INDEX CLASSIC (sama seperti screenshot Streamlit)
 # ---------------------------------------------------------------
@@ -162,19 +149,6 @@ def tampilkan_index_classic():
             "Peringatan Risiko & Anomali",
             key="peringatan_risiko",
             height=110,
-        )
-        st.text_input(
-            "Judul Publish untuk Laman 3",
-            key="judul_publish",
-            value="Observasi Intelligent Market VIRA MID",
-        )
-        st.button(
-            "Tandai Siap Publikasi",
-            on_click=tandai_siap_publikasi,
-        )
-        st.link_button(
-            "Buka Laman 3 Index Market (bawa laporan ini) ->",
-            buat_link_index_publish(),
         )
         st.download_button(
             "Simpan Draft (catatan pengingat ilmu)",
