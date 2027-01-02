@@ -250,7 +250,70 @@ footer{text-align:center;color:var(--abu);padding:24px;font-size:13px}
   <p>Jangan share link repo private ke publik. Share <b>HANYA</b> hasil observasi yang sudah matang via WhatsApp / Email / Sosial Media. Jangan tampilkan API key, data pribadi, stream key, atau catatan mentah di sini.</p>
   <p><b>Teks share yang aman:</b> “Hasil observasi Market Intelligent hari ini. Bukan sinyal pasti, tapi hasil baca data Forex Factory + MT5. Observasi dulu, baru putuskan.”</p>
 </section>
+<section class="card" id="kursus">
+  <h3>Materi Edukasi dan Kursus VIRA MID</h3>
+  <p>Materi wajib subscriber. Baca sendiri, atau tekan tombol speaker
+  untuk dibacakan. Sesudah selesai, kerjakan Link Evaluasi Subscriber
+  di bagian pendaftaran di bawah.</p>
 
+  <details>
+    <summary><strong>1. Panduan Podcast VIRA MID</strong></summary>
+    <p class="materi">VIRA MID adalah Visual and Radio Marketing
+    Intelligent Digital. Tiga zona siaran: Asia pagi bersama VIRA,
+    Dovish, dan Hawkish. Eropa sore bersama SARI. Amerika malam bersama
+    ARKA, Bullish, dan Bearish. Audience boleh minta dipanggil live,
+    yang memanggil dan mengatur giliran adalah Intelligent Market.
+    Host membaca kalender ekonomi, mengamati grafik, lalu memberitakan
+    hasil observasi. Observasi dulu, baru beritakan.</p>
+    <button class="btn" onclick="bacakan(this)">🔊 Dengarkan</button>
+  </details>
+
+  <details>
+    <summary><strong>2. Forex dan Komoditas: Fundamental</strong></summary>
+    <p class="materi">Fundamental adalah sebab di balik gerak harga:
+    suku bunga, inflasi, data tenaga kerja, dan pernyataan bank sentral.
+    Hawkish berarti bank sentral cenderung menaikkan suku bunga,
+    mata uangnya menguat. Dovish berarti cenderung menurunkan,
+    mata uangnya melemah. Untuk emas XAUUSD, suku bunga naik biasanya
+    menekan harga emas, ketegangan dunia biasanya mengangkatnya.</p>
+    <button class="btn" onclick="bacakan(this)">🔊 Dengarkan</button>
+  </details>
+
+  <details>
+    <summary><strong>3. Forex dan Komoditas: Teknikal</strong></summary>
+    <p class="materi">Teknikal adalah membaca jejak harga di grafik MT5:
+    tren naik, tren turun, atau sideways. Tentukan support dan
+    resistance, perhatikan candlestick di area penting, dan jangan
+    melawan tren besar. Teknikal memberi tahu kapan, fundamental
+    memberi tahu mengapa.</p>
+    <button class="btn" onclick="bacakan(this)">🔊 Dengarkan</button>
+  </details>
+
+  <details>
+    <summary><strong>4. Issue yang Mempengaruhi Harga</strong></summary>
+    <p class="materi">Issue adalah berita yang menggerakkan pasar hari
+    ini: perang, pemilu, krisis energi, bencana, dan data ekonomi yang
+    hasilnya jauh dari perkiraan. Baca kalender Forex Factory setiap
+    pagi, tandai berita berdampak merah, dan jangan membuka posisi
+    besar tepat sebelum berita itu keluar.</p>
+    <button class="btn" onclick="bacakan(this)">🔊 Dengarkan</button>
+  </details>
+
+  <p><a class="btn hijau" style="text-decoration:none" target="_blank" rel="noopener"
+     href="https://docs.google.com/forms/d/e/1FAIpQLSchgQH70_sdGvagw3f2lAZT6a8Sw7PB9rFzs8GJHM56fkioVQ/viewform">
+     Kerjakan Evaluasi Subscriber</a></p>
+
+  <script>
+  function bacakan(btn) {
+    var teks = btn.parentElement.querySelector(".materi").innerText;
+    speechSynthesis.cancel();
+    var suara = new SpeechSynthesisUtterance(teks);
+    suara.lang = "id-ID";
+    suara.rate = 0.95;
+    speechSynthesis.speak(suara);
+  }
+  </script>
+</section>
 <section class="card" id="subscribe">
   <h3>Jadi Subscriber VIRA MID</h3>
   <p>Audience hari ini, subscriber besok, lalu learner, assistant host,
