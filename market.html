@@ -252,17 +252,75 @@ footer{text-align:center;color:var(--abu);padding:24px;font-size:13px}
 </section>
 
 <section class="card" id="subscribe">
-  <h2>Jadi Subscriber VIRA MID</h2>
-  <p>Audience hari ini, subscriber besok, lalu learner, assistant host, dan podcaster atau host Intelligent Market.</p>
-  <p>Subscriber menerima materi edukasi dan kursus dua jalur, Panduan Podcast VIRA MID dan Forex Intelligent Market, belajar mandiri dibimbing Meta AI voice recorder, lalu evaluasi dan Sertifikat Penyelesaian ber-ID.</p>
-  <div class="row">
-    <!-- TEMPEL LINK FORM LAMA DI SINI: ganti # dengan link Google Form Daftar Subscribe -->
-    <a class="btn hijau" style="text-decoration:none" href="#subscribe">Daftar Subscribe</a>
-    <!-- TEMPEL LINK EVALUASI LAMA DI SINI: ganti # dengan link Google Form Evaluasi Subscriber -->
-    <a class="btn" style="text-decoration:none" href="#subscribe">Link Evaluasi Subscriber</a>
-  <p class="note">Sesudah subscribe aktif, kamu menerima ID Subscriber, materi langsung terkirim, dan link evaluasi atas namamu. Materi edukasi observasi pasar, bukan sinyal, bukan janji profit.</p>
-</section>
+  <h3>Jadi Subscriber VIRA MID</h3>
+  <p>Audience hari ini, subscriber besok, lalu learner, assistant host,
+  dan podcaster atau host Intelligent Market.</p>
+  <p>Subscriber menerima materi edukasi dan kursus dua jalur: Podcast
+  VIRA MID dan MT5 Forex Intelligent Market, belajar mandiri dibimbing
+  Meta AI voice recorder, lalu evaluasi dan Sertifikat Penyelesaian.</p>
 
+  <form onsubmit="kirimDaftar(event)">
+    <p><label>Nama lengkap<br>
+    <input id="d-nama" required style="width:100%"></label></p>
+    <p><label>Username<br>
+    <input id="d-username" required style="width:100%"></label></p>
+    <p><label>Email<br>
+    <input id="d-email" type="email" required style="width:100%"></label></p>
+    <p><label>Nomor WhatsApp<br>
+    <input id="d-wa" required style="width:100%"></label></p>
+    <p>Pilih avatar maskotmu:<br>
+      <label><input type="radio" name="d-avatar" value="VIRA" checked> VIRA</label>
+      <label><input type="radio" name="d-avatar" value="SARI"> SARI</label>
+      <label><input type="radio" name="d-avatar" value="ARKA"> ARKA</label>
+      <label><input type="radio" name="d-avatar" value="Dovish"> Dovish</label>
+      <label><input type="radio" name="d-avatar" value="Hawkish"> Hawkish</label>
+      <label><input type="radio" name="d-avatar" value="Bullish"> Bullish</label>
+      <label><input type="radio" name="d-avatar" value="Bearish"> Bearish</label>
+      <label><input type="radio" name="d-avatar" value="Gold Coin"> Gold Coin</label>
+    </p>
+    <p><label>Pilih paket<br>
+      <select id="d-paket" style="width:100%">
+        <option>VIRA Admin Report 1 bulan - Rp60.000</option>
+        <option>VIRA Admin Report 3 bulan - Rp180.000 + kaos VIRA</option>
+        <option>VIRA Admin Report 6 bulan - Rp360.000 + boneka VIRA</option>
+        <option>VIRA Admin Report 12 bulan - Rp720.000 + kaos, boneka, IR 7 Detik</option>
+        <option>Paket Kursus + Tools - Rp1.000.000</option>
+      </select></label></p>
+    <p><label><input type="checkbox" required>
+    Saya setuju berlangganan sesuai ketentuan VIRA MID dan akan
+    transfer ke BCA / 【entity-GoPay¦canonical_name=GoPay】 resmi di bawah ini.</label></p>
+    <button class="btn hijau" type="submit">Kirim Pendaftaran via WhatsApp</button>
+  </form>
+
+  <p><strong>Pembayaran resmi VIRA MID:</strong><br>
+  BCA 2290417531 a.n. Tuan Cin<br>
+  【entity-GoPay¦canonical_name=GoPay】 081291904422<br>
+  Virtual Account 【entity-GoPay¦canonical_name=GoPay】: 7002781291904422<br>
+  <small>Admin akan memberikan jumlah transfer berkode unik, misalnya
+  Rp60.001. Kirim bukti transfer ke WhatsApp Business admin untuk
+  aktivasi.</small></p>
+
+  <script>
+  function kirimDaftar(e) {
+    e.preventDefault();
+    var avatar = document.querySelector('input[name="d-avatar"]:checked').value;
+    var teks =
+      "Halo admin VIRA MID, saya daftar subscriber.\n" +
+      "Nama: " + document.getElementById("d-nama").value + "\n" +
+      "Username: " + document.getElementById("d-username").value + "\n" +
+      "Email: " + document.getElementById("d-email").value + "\n" +
+      "WhatsApp: " + document.getElementById("d-wa").value + "\n" +
+      "Avatar maskot: " + avatar + "\n" +
+      "Paket: " + document.getElementById("d-paket").value + "\n" +
+      "Saya setuju ketentuan VIRA MID, mohon info jumlah transfer berkode unik.";
+    window.open("https://wa.me/6281291904422?text=" + encodeURIComponent(teks), "_blank");
+  }
+  </script>   <p><a class="btn" style="text-decoration:none" target="_blank" rel="noopener"
+     href="https://docs.google.com/forms/d/e/1FAIpQLSchgQH70_sdGvagw3f2lAZT6a8Sw7PB9rFzs8GJHM56fkioVQ/viewform">
+     Link Evaluasi Subscriber</a>
+  <br><small>Evaluasi dikerjakan setelah menyelesaikan edukasi dan kursus.
+  Kunci jawaban dibagikan sesudah evaluasi sebagai pengingat belajar.</small></p>
+</section>
 </div>
 <footer>VIRA MID • Visual and Radio Marketing Intelligent Digital • Observasi dulu, baru beritakan.</footer>
 </div>
