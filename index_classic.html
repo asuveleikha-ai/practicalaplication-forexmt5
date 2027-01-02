@@ -176,7 +176,7 @@ $("btnPublish").addEventListener("click", () => {
     tanggal: $("tanggal").value, zona: $("zona").value, pair: $("pair").value,
     nomor: $("nomor").value, judul: $("judul").value, isi: teksClassic()
   }));
-  location.href = "https://asuveleikha-ai.github.io/practicalaplication-forexmt5/market.html";
+  window.open("https://asuveleikha-ai.github.io/practicalaplication-forexmt5/market.html", "_blank");
 });
 $("btnSheet").addEventListener("click", () => {
   const id = ($("tanggal").value || "").replaceAll("-","") + "-" + $("zona").value.toUpperCase() + "-" + ($("nomor").value || "01");
@@ -199,7 +199,7 @@ document.querySelectorAll("nav button").forEach(function(btn){
   else if(t.indexOf("Neural") >= 0) tujuan = "https://asuveleikha-ai.github.io/practicalaplication-forexmt5/index_neural.html";
   else if(t.indexOf("Classic") >= 0) tujuan = "https://asuveleikha-ai.github.io/practicalaplication-forexmt5/index_classic.html";
   else if(t.indexOf("Publish") >= 0) tujuan = "https://asuveleikha-ai.github.io/practicalaplication-forexmt5/market.html";
-  btn.onclick = function(){ location.href = tujuan; };
+  btn.onclick = function(){ window.open(tujuan, "_blank"); };
 });
 </script>
 </body>
